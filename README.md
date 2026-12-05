@@ -15,7 +15,9 @@ Static page plus two Cloudflare Pages Functions:
 2. Framework preset: **None**. Build command: *(leave empty)*. Build output directory: `/`.
 3. Settings → Variables and secrets (Production):
    - `FORM_ENDPOINT`: your Formspree form URL, e.g. `https://formspree.io/f/xxxxxxx`
-   - `ORS_KEY` (optional, recommended): free key from openrouteservice.org
+   - `GOOGLE_MAPS_KEY` (optional, most accurate): Google Cloud key with the Routes API enabled.
+     Used first when set; the free lookup takes over if Google can't route an address.
+   - `ORS_KEY` (optional): free key from openrouteservice.org, used when Google isn't set up
 4. Deploy. To use your own domain, go to Custom domains → add `rentals.clemconstructionllc.com`.
 
 ## Editing

@@ -53,9 +53,35 @@ async function driveMeters(a, b, env) {
   return d?.routes?.[0]?.distance ?? null;
 }
 
+// Google Routes API: exact driving miles straight from the two addresses (needs GOOGLE_MAPS_KEY).
+async function googleRoute(address, env) {
+  const res = await fetch("https://routes.googleapis.com/directions/v2:computeRoutes", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": env.GOOGLE_MAPS_KEY,
+      "X-Goog-FieldMask": "routes.distanceMeters",
+    },
+    body: JSON.stringify({
+      origin: { address: env.YARD_ADDRESS || YARD_ADDRESS },
+      destination: { address },
+      travelMode: "DRIVE",
+      units: "IMPERIAL",
+    }),
+  });
+  if (!res.ok) return null;
+  const d = await res.json();
+  return d?.routes?.[0]?.distanceMeters ?? null;
+}
+
 export async function onRequestGet({ request, env }) {
   const address = (new URL(request.url).searchParams.get("address") || "").trim().slice(0, 200);
   if (address.length < 8) return json({ error: "Enter a street address and ZIP." }, 400);
+  if (env.GOOGLE_MAPS_KEY) {
+    const meters = await googleRoute(address, env).catch(() => null);
+    if (meters) return json({ miles: Math.round((meters / 1609.344) * 10) / 10, match: address, source: "google" });
+    // fall through to the free lookup if Google can't route it
+  }
   try {
     const to = await geocode(address);
     if (!to) return json({ error: "Address not found." }, 404);
