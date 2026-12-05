@@ -17,8 +17,8 @@ async function geocode(address) {
   const url =
     "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=" +
     encodeURIComponent(address);
-  const res = await fetch(url, { cf: { cacheTtl: 86400 } });
-  if (!res.ok) return null;
+  const res = await fetch(url, { headers: { "User-Agent": "ClemRentals/1.0 (clemconstructionllc.com)", Accept: "application/json" } });
+  if (!res.ok) throw new Error("geocoder HTTP " + res.status);
   const data = await res.json();
   const m = data?.result?.addressMatches?.[0];
   if (!m) return null;
@@ -46,9 +46,9 @@ async function driveMeters(a, b, env) {
   }
   const res = await fetch(
     `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`,
-    { headers: { "User-Agent": "ClemRentals/1.0" } }
+    { headers: { "User-Agent": "ClemRentals/1.0 (clemconstructionllc.com)" } }
   );
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error("router HTTP " + res.status);
   const d = await res.json();
   return d?.routes?.[0]?.distance ?? null;
 }
@@ -90,6 +90,6 @@ export async function onRequestGet({ request, env }) {
     if (!meters) return json({ error: "No driving route found." }, 404);
     return json({ miles: Math.round((meters / 1609.344) * 10) / 10, match: to.match });
   } catch (e) {
-    return json({ error: "Distance lookup is unavailable right now." }, 502);
+    return json({ error: "Distance lookup is unavailable right now.", detail: String(e && e.message || e).slice(0, 200) }, 502);
   }
 }
