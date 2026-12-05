@@ -4,8 +4,9 @@
 // 2. Driving route: OpenRouteService if ORS_KEY is set, otherwise the public OSRM server (free, no key).
 
 const YARD_ADDRESS = "11957 Blue Gray Trail, Brandywine, WV 26802";
-const YARD_FALLBACK = { lat: 38.6357, lon: -79.2096 }; // Brandywine ZIP center, used only if the yard can't be geocoded
-let yardCache = null;
+// The Census geocoder has no match for the yard address, so the yard is pinned to Blue Gray Trail (US 33)
+// in Brandywine. Set YARD_LAT / YARD_LON in Cloudflare to the exact gate location for exact mileage.
+const YARD_POINT = { lat: 38.6233, lon: -79.2406 };
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -27,8 +28,7 @@ async function geocode(address) {
 
 async function yard(env) {
   if (env.YARD_LAT && env.YARD_LON) return { lat: Number(env.YARD_LAT), lon: Number(env.YARD_LON) };
-  if (!yardCache) yardCache = (await geocode(YARD_ADDRESS).catch(() => null)) || YARD_FALLBACK;
-  return yardCache;
+  return YARD_POINT;
 }
 
 async function driveMeters(a, b, env) {
@@ -90,6 +90,6 @@ export async function onRequestGet({ request, env }) {
     if (!meters) return json({ error: "No driving route found." }, 404);
     return json({ miles: Math.round((meters / 1609.344) * 10) / 10, match: to.match });
   } catch (e) {
-    return json({ error: "Distance lookup is unavailable right now.", detail: String(e && e.message || e).slice(0, 200) }, 502);
+    return json({ error: "Distance lookup is unavailable right now." }, 502);
   }
 }
