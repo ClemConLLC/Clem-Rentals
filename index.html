@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clem Rentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken local equipment yard, sure of itself.
+   IDEA: the yard's rate board and a stenciled machine tag on every unit.
+   PICTURE: a dusk yard scene with machines against Pendleton County ridges.
+   COLOUR and TYPE: Clem black and green, safety-yellow iron; Barlow Condensed stencil feel + Barlow.
+   LAYOUT: full-width bands, catalog as tagged cards, one calm booking column with a live quote. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121412);--card:light-dark(#fff,#1b1e1b);--ink:light-dark(#151715,#ecebe5);--mut:light-dark(#5b605b,#a3a89f);--line:light-dark(#dcdad2,#2d322d);--grn:light-dark(#1f5c33,#4fa36a);--dk:#141714;--yel:#f2b705;--soft:light-dark(#e8efe9,#1a261d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,44px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{font:600 16px Barlow,sans-serif;border:0;border-radius:6px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--yel);color:#141714}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.y{fill:var(--yel)}.k{fill:#2b2e2b}.g{fill:#7c827c}.w{fill:#cfe0e6}.sy{stroke:var(--yel)}.sk{stroke:#2b2e2b}
+html{scroll-padding-top:72px;scroll-behavior:smooth}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ex" viewBox="0 0 120 80"><rect class="k" x="8" y="58" width="64" height="14" rx="7"/><circle class="g" cx="16" cy="65" r="4"/><circle class="g" cx="64" cy="65" r="4"/><rect class="y" x="14" y="40" width="46" height="18" rx="3"/><rect class="y" x="18" y="24" width="22" height="18" rx="2"/><rect class="w" x="22" y="27" width="14" height="11" rx="1"/><path class="sy" d="M54 46 82 16 104 32" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="k" d="M99 30l12 6-4 15-13-4z"/></symbol>
+<symbol id="i-ld" viewBox="0 0 120 80"><rect class="k" x="16" y="58" width="70" height="14" rx="7"/><circle class="g" cx="24" cy="65" r="4"/><circle class="g" cx="78" cy="65" r="4"/><rect class="y" x="22" y="34" width="54" height="24" rx="3"/><rect class="k" x="38" y="16" width="26" height="22" rx="2"/><rect class="w" x="42" y="20" width="18" height="14" rx="1"/><path class="sy" d="M30 36 66 14 88 40" stroke-width="6" fill="none" stroke-linejoin="round"/><path class="k" d="M86 34h22l-4 26H88z"/></symbol>
+<symbol id="i-th" viewBox="0 0 120 80"><circle class="k" cx="28" cy="62" r="11"/><circle class="k" cx="78" cy="62" r="11"/><circle class="g" cx="28" cy="62" r="4"/><circle class="g" cx="78" cy="62" r="4"/><rect class="y" x="14" y="42" width="78" height="14" rx="3"/><rect class="y" x="22" y="22" width="20" height="22" rx="2"/><rect class="w" x="25" y="25" width="14" height="13" rx="1"/><path class="sy" d="M50 46 104 18" stroke-width="8" stroke-linecap="round"/><path class="k" d="M102 14h4v24h12v4h-16z"/></symbol>
+<symbol id="i-bl" viewBox="0 0 120 80"><circle class="k" cx="30" cy="66" r="8"/><circle class="k" cx="82" cy="66" r="8"/><rect class="y" x="18" y="50" width="76" height="12" rx="3"/><rect class="g" x="40" y="40" width="26" height="12" rx="2"/><path class="sy" d="M50 42 74 22 56 10" stroke-width="5" fill="none" stroke-linejoin="round"/><path class="sk" d="M56 10 88 4" stroke-width="4"/><rect class="y" x="86" y="0" width="22" height="12" rx="1"/></symbol>
+<symbol id="i-tr" viewBox="0 0 120 80"><rect class="k" x="14" y="44" width="92" height="8" rx="2"/><rect class="y" x="14" y="40" width="92" height="5"/><circle class="k" cx="70" cy="58" r="8"/><circle class="k" cx="88" cy="58" r="8"/><circle class="g" cx="70" cy="58" r="3"/><circle class="g" cx="88" cy="58" r="3"/><path class="sk" d="M14 48H2" stroke-width="4"/><path class="sk" d="M106 44l12 10" stroke-width="4"/></symbol>
+<symbol id="i-dt" viewBox="0 0 120 80"><path class="y" d="M24 22h70l-4 30H28z"/><path class="k" d="M24 52h70v5H24z"/><circle class="k" cx="62" cy="64" r="8"/><circle class="k" cx="80" cy="64" r="8"/><path class="sk" d="M24 55H6" stroke-width="4"/><rect class="g" x="30" y="28" width="58" height="3"/></symbol>
+<symbol id="i-gn" viewBox="0 0 120 80"><rect class="k" x="22" y="26" width="76" height="40" rx="4"/><rect class="y" x="28" y="32" width="64" height="20" rx="3"/><rect class="g" x="34" y="54" width="22" height="8"/><circle class="w" cx="78" cy="58" r="4"/><circle class="k" cx="30" cy="70" r="6"/><circle class="k" cx="90" cy="70" r="6"/><rect class="y" x="34" y="18" width="16" height="10" rx="2"/></symbol>
+<symbol id="i-mx" viewBox="0 0 120 80"><path class="y" d="M40 18l40-6 10 32-46 10z"/><ellipse class="k" cx="64" cy="13" rx="17" ry="5"/><path class="sk" d="M50 54 40 66M78 50l14 16" stroke-width="5"/><circle class="k" cx="40" cy="68" r="8"/><circle class="k" cx="92" cy="68" r="8"/><rect class="g" x="22" y="46" width="22" height="12" rx="2"/></symbol>
+<symbol id="i-sw" viewBox="0 0 120 80"><circle class="g" cx="34" cy="46" r="24"/><circle class="k" cx="34" cy="46" r="7"/><rect class="y" x="44" y="30" width="46" height="22" rx="5"/><path class="sk" d="M88 34h22v14H96" stroke-width="5" fill="none"/><rect class="k" x="56" y="22" width="24" height="9" rx="3"/></symbol>
+<symbol id="i-cp" viewBox="0 0 120 80"><rect class="k" x="20" y="60" width="62" height="10" rx="2"/><rect class="y" x="28" y="34" width="44" height="26" rx="3"/><rect class="g" x="34" y="40" width="18" height="12" rx="2"/><path class="sk" d="M70 40 104 12" stroke-width="5"/><path class="sk" d="M98 8l12 10" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="i-sg" viewBox="0 0 120 80"><rect class="y" x="26" y="30" width="48" height="26" rx="4"/><circle class="k" cx="38" cy="64" r="10"/><circle class="g" cx="88" cy="54" r="14"/><path class="sk" d="M74 44 88 54" stroke-width="6"/><path class="sk" d="M26 36 6 18" stroke-width="5"/><rect class="k" x="34" y="20" width="22" height="12" rx="2"/></symbol>
+<symbol id="i-wp" viewBox="0 0 120 80"><rect class="sk" x="26" y="22" width="68" height="44" rx="4" fill="none" stroke-width="5"/><rect class="y" x="36" y="32" width="40" height="22" rx="3"/><rect class="k" x="44" y="24" width="18" height="10" rx="2"/><circle class="k" cx="34" cy="70" r="6"/><circle class="k" cx="86" cy="70" r="6"/><path class="sk" d="M94 44c16 0 18 20 4 22" stroke-width="4" fill="none"/></symbol>
+<symbol id="i-tl" viewBox="0 0 120 80"><path class="y" d="M24 22h66a8 8 0 0 1 8 8v8H24z"/><rect class="k" x="16" y="24" width="10" height="14" rx="2"/><path class="k" d="M50 38h20l-6 32H52z"/><rect class="g" x="74" y="38" width="20" height="6"/><rect class="k" x="62" y="70" width="34" height="4" rx="2"/></symbol>
+<symbol id="i-at" viewBox="0 0 120 80"><path class="k" d="M22 24h70v40H30a8 8 0 0 1-8-8z"/><path class="g" d="M92 24l14 40H92z"/><path class="sy" d="M28 18q30-20 64 0" stroke-width="7" fill="none" stroke-linecap="round"/><path class="sy" d="M40 18v10M78 18v10" stroke-width="5"/></symbol>
+<symbol id="i-au" viewBox="0 0 120 80"><rect class="y" x="44" y="4" width="32" height="18" rx="3"/><rect class="k" x="56" y="22" width="8" height="10"/><path class="g" d="M60 32l14 6-28 8 28 8-28 8 14 12-14-6 28-8-28-8 28-8z"/></symbol>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--dk);color:#ecebe5}.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;letter-spacing:.01em}.logo b{background:var(--yel);color:#141714;border-radius:4px;padding:0 7px}
+.top nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}.top nav a{color:#ecebe5;text-decoration:none;font-weight:500;padding:8px 0}.top nav a:hover{color:var(--yel)}
+.top nav{}@media(max-width:600px){.top nav{display:none}.cartbtn{margin-left:auto}}
+.cartbtn{background:var(--yel);color:#141714;border-radius:999px;padding:6px 14px;font-weight:600;text-decoration:none;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top"><b>CLEM</b> Rentals</a>
+<nav aria-label="Main"><a href="#equipment">Equipment</a><a href="#how">Delivery &amp; rates</a><a href="#visit">Location</a></nav>
+<a class="cartbtn" href="#book">Book <span id="cartCount">0</span></a>
+</div></header>
+
+<style>
+.hero{position:relative;background:var(--dk);color:#ecebe5;overflow:hidden}
+.hero .bg{position:absolute;top:0;right:0;width:74%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,23,20,.55) 0%,rgba(20,23,20,.35) 38%,rgba(20,23,20,0) 55%)}
+.hero .wrap{position:relative;z-index:1;padding:clamp(48px,8vw,120px) max(5vw,16px) clamp(28px,4vw,48px);min-height:min(78vh,680px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero .txt{max-width:500px}
+.hero h1{font-size:clamp(40px,5.6vw,64px);color:#fff}.hero p{font-size:18px;color:#d6d9d2;max-width:34em}.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22);margin:0;padding:0;list-style:none;max-width:560px}.facts li{padding:16px 18px 0 0}.facts b{display:block;font:700 28px "Barlow Condensed",sans-serif;color:var(--yel)}.facts span{color:#c9cdc6;font-size:14px}
+@media(max-width:760px){.hero .bg{position:relative;width:100%;-webkit-mask-image:none;mask-image:none;height:auto;aspect-ratio:16/10;object-position:center}.hero::after{display:none}.hero .wrap{min-height:0;padding-top:24px}.facts{grid-template-columns:1fr 1fr}}
+</style>
+<section class="hero" id="top">
+<img class="bg" src="hero.jpg" alt="Clem Rentals yard at sunset: a mini excavator, track loader, telehandler, boom lift and gooseneck trailer lined up on gravel above the mountains" fetchpriority="high">
+<div class="wrap"><div class="txt">
+<h1>Equipment rental for Pendleton County and the valley</h1>
+<p>Excavators, track loaders, lifts, trailers and the tools that finish the job. Book online, and we haul it to your site and pick it up.</p>
+<div class="cta"><a class="btn" href="#equipment" style="text-decoration:none">Browse equipment</a><a class="btn ghost" href="#how" style="text-decoration:none;color:#fff">How delivery works</a></div>
+<ul class="facts"><li><b>1 day</b><span>minimum rental</span></li><li><b>$5</b><span>per loaded mile, delivery and pickup</span></li><li><b>Brandywine</b><span>11957 Blue Gray Trail</span></li></ul>
+</div></div></section>
+
+<style>
+.cat{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:500 15px Barlow,sans-serif;cursor:pointer}.chip[aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--dk)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+.field{display:grid;gap:6px;font-weight:600;font-size:14px}.field input,.field select,.field textarea{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--soft);aspect-ratio:3/2;display:grid;place-items:center;position:relative}.pic svg{width:72%;height:auto}.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:var(--dk);color:#fff;font:600 12px Barlow,sans-serif;border-radius:4px;padding:2px 8px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.body h3{font-size:24px}.spec{color:var(--mut);font-size:14px;margin:0}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;text-align:center;margin-top:auto}.rates div{padding:6px 2px}.rates div+div{border-left:1px solid var(--line)}.rates b{display:block;font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}.rates span{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.stock{font-size:14px;color:var(--mut)}.stock.out{color:#c0392b;font-weight:600}
+.add{background:var(--grn);color:#fff}.add[disabled]{background:var(--line);color:var(--mut);cursor:not-allowed}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<section class="band" id="equipment"><div class="wrap">
+<div class="tools"><div><h2>Equipment</h2><p class="note" style="margin:8px 0 0">Prices are starting rates set from a December 2026 survey of regional and national rental rates. Tax not included.</p></div>
+<label class="field" style="width:min(320px,100%)">Search<input id="q" type="search" placeholder="Try “excavator” or “saw”" autocomplete="off"></label></div>
+<div class="cat" id="cats" role="group" aria-label="Category"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.book{background:var(--soft)}.bk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start;margin-top:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,26px);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lines{display:grid;gap:8px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.line small{display:block;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.rm{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:14px Barlow,sans-serif;padding:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{border:2px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;display:grid;gap:2px}.seg input{position:absolute;opacity:0}.seg label:has(input:checked){border-color:var(--grn);background:var(--soft)}.seg span{font-size:14px;color:var(--mut)}
+.quote{position:sticky;top:84px}.qt{width:100%;border-collapse:collapse}.qt td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}.qt td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.qt tr.tot td{border:0;font:700 30px "Barlow Condensed",sans-serif;padding-top:12px}
+.dist{display:grid;gap:2px;background:var(--soft);border-left:4px solid var(--yel);border-radius:6px;padding:12px 14px}.dist b{font:700 24px 'Barlow Condensed',sans-serif}.dist span{font-size:14px;color:var(--mut)}
+.err{color:#c0392b;font-weight:600;font-size:14px;min-height:1em}.ok{background:var(--card);border:2px solid var(--grn);border-radius:10px;padding:18px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+@media(max-width:860px){.bk{grid-template-columns:1fr}.quote{position:static}}
+@media(max-width:520px){.two,.seg{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="book"><div class="wrap">
+<h2>Book your rental</h2>
+<p style="margin:8px 0 0;max-width:40em">Pick your dates, add equipment, and tell us where it's going. We'll call to confirm availability, payment and the rental agreement before anything rolls.</p>
+<div class="bk">
+<form class="panel" id="form" novalidate>
+<div class="two"><label class="field">Start date<input id="start" type="date" required></label><label class="field">Return date<input id="end" type="date" required></label></div>
+<p class="note" id="daysNote" style="margin:-6px 0 0"></p>
+<div><div class="field" style="margin-bottom:4px">Equipment</div><div class="lines" id="lines"></div></div>
+<fieldset style="border:0;padding:0;margin:0"><legend class="field" style="margin-bottom:6px">Getting it there</legend>
+<div class="seg"><label><input type="radio" name="mode" value="del" checked><b>Delivery &amp; pickup</b><span>$5 per loaded mile</span></label><label><input type="radio" name="mode" value="self"><b>I'll haul it</b><span>Pick up at our yard</span></label></div></fieldset>
+<div id="delBox" style="display:grid;gap:12px">
+<label class="field">Delivery address<input id="addr" autocomplete="street-address" placeholder="Street address"></label>
+<div class="two"><label class="field">City / town<input id="city" autocomplete="address-level2"></label><label class="field">ZIP<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 digits"></label></div>
+<div class="dist" id="dist" aria-live="polite"><b id="distBig">Enter a ZIP</b><span id="distTxt">Enter your street address and ZIP and we'll work out the road miles from our yard.</span></div>
+<details class="note"><summary style="cursor:pointer">Know your exact mileage? Enter it instead</summary><label class="field" style="margin-top:8px">One-way miles from our yard<input id="miles" type="number" min="0" step="1" inputmode="numeric"></label></details>
+</div>
+<div class="two"><label class="field">Your name<input id="name" autocomplete="name" required></label><label class="field">Phone<input id="phone" type="tel" autocomplete="tel" required></label></div>
+<label class="field">Email (optional)<input id="email" type="email" autocomplete="email"></label>
+<label class="field">Notes for us (optional)<textarea id="notes" rows="3" placeholder="Gate code, ground conditions, what you're digging…"></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit" id="send">Send booking request</button>
+</form>
+<aside class="panel quote" aria-live="polite"><h3 style="font-size:26px">Your quote</h3><div id="quote"></div><div id="done"></div></aside>
+</div></div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}.how div{border-top:4px solid var(--yel);padding-top:14px}.how h3{font-size:24px;margin-bottom:6px}.how p{margin:0;color:var(--mut)}
+.ex{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ex svg{width:min(320px,100%);height:auto}
+@media(max-width:760px){.how{grid-template-columns:1fr}.ex{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+<h2>How rates and delivery work</h2>
+<div class="how">
+<div><h3>One-day minimum</h3><p>A rental day is 24 hours from when the machine is in your hands. Weekly means 7 days, and 4-week means 28. The quote always charges you the cheapest mix of days, weeks and 4-week blocks.</p></div>
+<div><h3>$5 per loaded mile</h3><p>Loaded miles are the miles our truck drives with your rental on the trailer: out to your site at drop-off, and back to the yard at pickup. Empty miles are free.</p></div>
+<div><h3>Or haul it yourself</h3><p>Pick up at the yard and skip the delivery charge. Heavy machines need a truck and trailer rated for the weight, and you can rent one of our trailers too.</p></div>
+</div>
+<div class="ex"><svg viewBox="0 0 320 90" role="img" aria-label="Example: a site 12 miles away is 24 loaded miles, 12 out and 12 back"><circle cx="20" cy="45" r="12" fill="var(--grn)"/><circle cx="300" cy="45" r="12" fill="var(--yel)"/><path d="M34 32H286" stroke="var(--grn)" stroke-width="4" marker-end="url(#a)"/><path d="M286 58H34" stroke="var(--grn)" stroke-width="4" stroke-dasharray="8 6"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--grn)"/></marker></defs><text x="160" y="22" text-anchor="middle" font-size="13" fill="currentColor">drop-off: 12 loaded mi</text><text x="160" y="80" text-anchor="middle" font-size="13" fill="currentColor">pickup: 12 loaded mi</text></svg>
+<p style="margin:0"><b>Example:</b> a job 12 miles from the yard is 24 loaded miles, which comes to <b>$120</b> for delivery and pickup. Several small items usually ride on one trip. If your order needs a second truck, we'll tell you before you confirm.</p></div>
+</div></section>
+
+<style>
+.visit{background:var(--dk);color:#ecebe5}.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.visit h2{color:#fff}.visit a{color:var(--yel)}.visit p{color:#c9cdc6}
+.big{font:700 clamp(26px,3vw,34px) "Barlow Condensed",sans-serif;color:#fff;margin:6px 0}
+footer{background:#0d0f0d;color:#8d938a;font-size:14px;padding:18px max(5vw,16px)}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band visit" id="visit"><div class="wrap">
+<div><h2>Visit the yard</h2><p class="big">11957 Blue Gray Trail<br>Brandywine, WV 26802</p><p><a href="https://www.google.com/maps/search/?api=1&query=11957+Blue+Gray+Trail+Brandywine+WV+26802">Open in Google Maps</a></p></div>
+<div><h2>Call or text</h2><p class="big"><a href="tel:+13046682446" style="color:#fff;text-decoration:none">304-668-2446</a></p><p>Pickups and returns by appointment. Call or text ahead and we'll have it fueled, checked and ready.</p></div>
+</div></section>
+
+
+<footer>© 2026 Clem Rentals · a Clem Construction LLC company · Brandywine, West Virginia</footer>
+
+<style>
+:root{}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const RATE=5, PHONE='304-668-2446';
+const CATS=[['all','All'],['dig','Excavators'],['load','Loaders & lifts'],['att','Attachments'],['trl','Trailers'],['con','Concrete & masonry'],['site','Site & yard'],['tool','Tools'],['pow','Generators & pumps']];
+// id, name, category, spec, day rate, qty, icon
+const I=[
+['kx161','Kubota KX161 mini excavator','dig','About 12,000 lb · 20 ft reach',375,1,'ex'],
+['u55','Kubota U55 mini excavator','dig','5-ton class · enclosed cab',400,1,'ex'],
+['tb230','Takeuchi TB230 mini excavator','dig','6,600 lb · 16 ft reach',310,1,'ex'],
+['tb025','Takeuchi TB025 mini excavator','dig','5,000 lb · 12 ft reach',285,1,'ex'],
+['c279','Cat 279 compact track loader','load','Bucket included',350,1,'ld'],
+['c259','Cat 259 compact track loader','load','Bucket included',325,1,'ld'],
+['c247','Cat 247 compact track loader','load','Bucket included',300,1,'ld'],
+['jcb','JCB 520 Loadall telehandler','load','16 ft lift · forks included',275,2,'th'],
+['boom45','45 ft boom lift','load','45 ft working height',400,1,'bl'],
+['grap','78 in grapple bucket','att','Fits our track loaders',75,1,'at'],
+['auger','Skid steer auger, 12–18 in','att','Dirt only, not for rock',95,1,'au'],
+['forks','Pallet forks','att','Skid steer mount',40,1,'at'],
+['postd','Montana 1000 post driver','att','Skid steer mount',125,1,'au'],
+['g22','22 ft gooseneck trailer','trl','12-ton · hauls the boom lift',110,1,'tr'],
+['g20','20 ft gooseneck trailer','trl','Equipment hauling',95,1,'tr'],
+['t16','16 ft equipment trailer','trl','Bumper pull',75,1,'tr'],
+['dump10','10 ft dump trailer','trl','Hydraulic dump',140,1,'dt'],
+['dolly','Car dolly','trl','Tow dolly',50,1,'tr'],
+['cs14','14 in concrete saw','con','Gas cut-off saw',70,1,'sw'],
+['cs12','12 in concrete saw','con','Gas cut-off saw',60,1,'sw'],
+['mortar','Mortar mixer','con','Gas',65,1,'mx'],
+['cement','Cement mixer','con','Gas, towable',60,1,'mx'],
+['trowel','36 in power trowel','con','Gas',75,1,'cp'],
+['bull','Bull float','con','With handles',15,1,'tl'],
+['brick','10 in brick & tile saw','con','Wet saw with stand',60,1,'sw'],
+['tile7','7 in tile saw','con','Wet saw',35,1,'sw'],
+['jack','Jumping jack rammer','site','Trench compaction',75,1,'cp'],
+['plate','Plate compactor','site','4 HP gas',60,1,'cp'],
+['trench','Ditch Witch trencher','site','30 in deep · 6 in wide',160,1,'sg'],
+['stump','Stump grinder','site','13 HP',115,1,'sg'],
+['phauger','Two-man post hole auger','site','6 in and 8 in bits',70,1,'au'],
+['tiller','Garden tiller','site','Rear tine',50,1,'cp'],
+['split','Wood splitter','site','Towable',90,1,'sg'],
+['chain','Chainsaw','site','18 in bar',50,1,'sw'],
+['pole','Pole saw','site','12 ft reach',40,1,'tl'],
+['blower','Leaf blower','site','Gas backpack',25,1,'tl'],
+['jhammer','Electric jackhammer','tool','Demolition hammer',65,1,'tl'],
+['hdrill','Hammer drill','tool','Corded',35,1,'tl'],
+['brake','10 ft siding brake','tool','Bends trim and flashing',80,1,'tr'],
+['comp','Air compressor','tool','Electric',35,1,'gn'],
+['frnail','Framing nailer','tool','Pneumatic',30,1,'tl'],
+['rfnail','Roofing nailer','tool','Pneumatic',30,1,'tl'],
+['brad','Brad nailer','tool','16 ga or 18 ga',20,2,'tl'],
+['stapler','18 ga stapler','tool','Pneumatic',20,1,'tl'],
+['flair','Floor nailer, pneumatic','tool','Hardwood flooring',40,1,'tl'],
+['flman','Floor nailer, manual','tool','Hardwood flooring',30,1,'tl'],
+['dwlift','Drywall lift','tool','Ceilings and walls',35,1,'th'],
+['carpet','Carpet stretcher','tool','Power stretcher',35,1,'tl'],
+['kick','Knee kicker','tool','Carpet install',15,1,'tl'],
+['lino','Linoleum roller','tool','Floor roller',20,1,'tl'],
+['pjack','Pallet jack','tool','5,500 lb',30,1,'tr'],
+['gen13','13,000 W generator','pow','Electric start',95,3,'gn'],
+['gen10','10,000 W generator','pow','Gas',80,1,'gn'],
+['gen4','4,000 W Champion generator','pow','Gas',45,2,'gn'],
+['gen2','2,000 W generator','pow','Quiet inverter',35,2,'gn'],
+['pump3','3 in trash pump','pow','With hoses',55,2,'wp'],
+['pw4k','4,000 psi pressure washer','pow','Gas · hoses included',75,2,'wp']
+].map(([id,n,c,s,d,q,ic])=>({id,n,c,s,d,q,ic,w:r5(d*3),m:r5(d*7.5)}));
+function r5(x){return Math.round(x/5)*5}
+const byId=Object.fromEntries(I.map(x=>[x.id,x]));
+const ZIPS={"20102":[144,"Dulles, VA"],"20104":[144,"Dulles, VA"],"20105":[143,"Aldie, VA"],"20106":[103,"Amissville, VA"],"20115":[116,"Marshall, VA"],"20116":[119,"Marshall, VA"],"20117":[133,"Middleburg, VA"],"20118":[133,"Middleburg, VA"],"20119":[136,"Catlett, VA"],"20128":[108,"Orlean, VA"],"20130":[116,"Paris, VA"],"20131":[135,"Philomont, VA"],"20132":[140,"Purcellville, VA"],"20134":[143,"Purcellville, VA"],"20135":[128,"Bluemont, VA"],"20136":[144,"Bristow, VA"],"20137":[132,"Broad Run, VA"],"20138":[132,"Calverton, VA"],"20139":[130,"Casanova, VA"],"20140":[120,"Rectortown, VA"],"20141":[135,"Round Hill, VA"],"20142":[135,"Round Hill, VA"],"20143":[144,"Catharpin, VA"],"20144":[112,"Delaplane, VA"],"20146":[144,"Ashburn, VA"],"20155":[138,"Gainesville, VA"],"20158":[144,"Hamilton, VA"],"20159":[144,"Hamilton, VA"],"20160":[141,"Lincoln, VA"],"20168":[138,"Haymarket, VA"],"20169":[138,"Haymarket, VA"],"20181":[144,"Nokesville, VA"],"20182":[141,"Nokesville, VA"],"20184":[120,"Upperville, VA"],"20185":[122,"Upperville, VA"],"20186":[119,"Warrenton, VA"],"20187":[127,"Warrenton, VA"],"20188":[120,"Warrenton, VA"],"20198":[128,"The Plains, VA"],"21501":[119,"Cumberland, MD"],"21502":[111,"Cumberland, MD"],"21503":[119,"Cumberland, MD"],"21504":[114,"Cumberland, MD"],"21505":[111,"Cumberland, MD"],"21520":[111,"Accident, MD"],"21521":[101,"Barton, MD"],"21522":[108,"Bittinger, MD"],"21523":[95,"Bloomington, MD"],"21524":[122,"Corriganville, MD"],"21528":[116,"Eckhart Mines, MD"],"21529":[125,"Ellerslie, MD"],"21530":[130,"Flintstone, MD"],"21531":[116,"Friendsville, MD"],"21532":[116,"Frostburg, MD"],"21536":[114,"Grantsville, MD"],"21538":[87,"Kitzmiller, MD"],"21539":[106,"Lonaconing, MD"],"21540":[95,"Luke, MD"],"21541":[104,"Mc Henry, MD"],"21542":[108,"Midland, MD"],"21543":[112,"Midlothian, MD"],"21545":[122,"Mount Savage, MD"],"21550":[88,"Oakland, MD"],"21555":[117,"Oldtown, MD"],"21556":[109,"Pinto, MD"],"21557":[101,"Rawlings, MD"],"21560":[111,"Spring Gap, MD"],"21561":[93,"Swanton, MD"],"21562":[96,"Westernport, MD"],"21766":[136,"Little Orleans, MD"],"22412":[143,"Fredericksburg, VA"],"22433":[120,"Burr Hill, VA"],"22471":[144,"Hartwood, VA"],"22508":[130,"Locust Grove, VA"],"22542":[119,"Rhoadesville, VA"],"22545":[144,"Ruby, VA"],"22551":[143,"Spotsylvania, VA"],"22553":[141,"Spotsylvania, VA"],"22567":[120,"Unionville, VA"],"22601":[108,"Winchester, VA"],"22602":[100,"Winchester, VA"],"22603":[112,"Winchester, VA"],"22604":[108,"Winchester, VA"],"22610":[84,"Bentonville, VA"],"22611":[122,"Berryville, VA"],"22620":[114,"Boyce, VA"],"22622":[120,"Brucetown, VA"],"22623":[96,"Chester Gap, VA"],"22624":[119,"Clear Brook, VA"],"22625":[112,"Cross Junction, VA"],"22626":[80,"Fishers Hill, VA"],"22627":[96,"Flint Hill, VA"],"22630":[95,"Front Royal, VA"],"22637":[104,"Gore, VA"],"22639":[108,"Hume, VA"],"22640":[96,"Huntly, VA"],"22641":[87,"Strasburg, VA"],"22642":[104,"Linden, VA"],"22643":[109,"Markham, VA"],"22644":[72,"Maurertown, VA"],"22645":[92,"Middletown, VA"],"22646":[112,"Millwood, VA"],"22649":[93,"Middletown, VA"],"22650":[72,"Rileyville, VA"],"22652":[71,"Fort Valley, VA"],"22654":[84,"Star Tannery, VA"],"22655":[101,"Stephens City, VA"],"22656":[114,"Stephenson, VA"],"22657":[85,"Strasburg, VA"],"22660":[76,"Toms Brook, VA"],"22663":[106,"White Post, VA"],"22664":[66,"Woodstock, VA"],"22701":[106,"Culpeper, VA"],"22709":[92,"Aroda, VA"],"22711":[84,"Banco, VA"],"22712":[127,"Bealeton, VA"],"22713":[93,"Boston, VA"],"22714":[114,"Brandy Station, VA"],"22715":[93,"Brightwood, VA"],"22716":[95,"Castleton, VA"],"22718":[122,"Elkwood, VA"],"22719":[84,"Etlan, VA"],"22720":[136,"Goldvein, VA"],"22721":[85,"Graves Mill, VA"],"22722":[85,"Haywood, VA"],"22723":[79,"Hood, VA"],"22724":[112,"Jeffersonton, VA"],"22725":[85,"Leon, VA"],"22726":[122,"Lignum, VA"],"22727":[85,"Madison, VA"],"22728":[130,"Midland, VA"],"22729":[108,"Mitchells, VA"],"22730":[96,"Oakpark, VA"],"22731":[88,"Pratts, VA"],"22732":[95,"Radiant, VA"],"22733":[106,"Rapidan, VA"],"22734":[122,"Remington, VA"],"22735":[93,"Reva, VA"],"22736":[132,"Richardsville, VA"],"22737":[103,"Rixeyville, VA"],"22738":[87,"Rochelle, VA"],"22739":[141,"Somerville, VA"],"22740":[84,"Sperryville, VA"],"22741":[117,"Stevensburg, VA"],"22742":[132,"Sumerduck, VA"],"22743":[79,"Syria, VA"],"22746":[103,"Viewtown, VA"],"22747":[92,"Washington, VA"],"22748":[80,"Wolftown, VA"],"22749":[90,"Woodville, VA"],"22801":[33,"Harrisonburg, VA"],"22802":[33,"Harrisonburg, VA"],"22803":[36,"Harrisonburg, VA"],"22807":[37,"Harrisonburg, VA"],"22810":[42,"Basye, VA"],"22811":[28,"Bergton, VA"],"22812":[33,"Bridgewater, VA"],"22815":[37,"Broadway, VA"],"22820":[23,"Criders, VA"],"22821":[28,"Dayton, VA"],"22824":[58,"Edinburg, VA"],"22827":[56,"Elkton, VA"],"22830":[24,"Fulks Run, VA"],"22831":[13,"Hinton, VA"],"22832":[44,"Keezletown, VA"],"22833":[34,"Lacey Spring, VA"],"22834":[29,"Linville, VA"],"22835":[64,"Luray, VA"],"22840":[50,"Mc Gaheysville, VA"],"22841":[42,"Mount Crawford, VA"],"22842":[48,"Mount Jackson, VA"],"22843":[36,"Mount Solon, VA"],"22844":[47,"New Market, VA"],"22845":[39,"Orkney Springs, VA"],"22846":[47,"Penn Laird, VA"],"22847":[44,"Quicksburg, VA"],"22848":[39,"Pleasant Valley, VA"],"22849":[55,"Shenandoah, VA"],"22850":[26,"Singers Glen, VA"],"22851":[61,"Stanley, VA"],"22853":[39,"Timberville, VA"],"22901":[82,"Charlottesville, VA"],"22902":[93,"Charlottesville, VA"],"22903":[92,"Charlottesville, VA"],"22904":[92,"Charlottesville, VA"],"22905":[92,"Charlottesville, VA"],"22906":[92,"Charlottesville, VA"],"22907":[92,"Charlottesville, VA"],"22908":[92,"Charlottesville, VA"],"22909":[95,"Charlottesville, VA"],"22910":[92,"Charlottesville, VA"],"22911":[92,"Charlottesville, VA"],"22920":[82,"Afton, VA"],"22922":[108,"Arrington, VA"],"22923":[92,"Barboursville, VA"],"22924":[82,"Batesville, VA"],"22931":[92,"Covesville, VA"],"22932":[71,"Crozet, VA"],"22935":[69,"Dyke, VA"],"22936":[82,"Earlysville, VA"],"22937":[106,"Esmont, VA"],"22938":[96,"Faber, VA"],"22939":[63,"Fishersville, VA"],"22940":[74,"Free Union, VA"],"22942":[103,"Gordonsville, VA"],"22943":[76,"Greenwood, VA"],"22945":[84,"Ivy, VA"],"22946":[103,"Keene, VA"],"22947":[100,"Keswick, VA"],"22948":[100,"Locust Dale, VA"],"22949":[98,"Lovingston, VA"],"22952":[77,"Lyndhurst, VA"],"22957":[101,"Montpelier Station, VA"],"22958":[85,"Nellysford, VA"],"22959":[93,"North Garden, VA"],"22960":[111,"Orange, VA"],"22963":[112,"Palmyra, VA"],"22964":[104,"Piney River, VA"],"22965":[72,"Quinque, VA"],"22967":[95,"Roseland, VA"],"22968":[82,"Ruckersville, VA"],"22969":[103,"Schuyler, VA"],"22971":[103,"Shipman, VA"],"22972":[98,"Somerset, VA"],"22973":[72,"Stanardsville, VA"],"22974":[112,"Troy, VA"],"22976":[90,"Tyro, VA"],"22980":[68,"Waynesboro, VA"],"22987":[74,"White Hall, VA"],"22989":[101,"Woodberry Forest, VA"],"23004":[128,"Arvonia, VA"],"23022":[128,"Bremo Bluff, VA"],"23027":[144,"Cartersville, VA"],"23038":[136,"Columbia, VA"],"23055":[128,"Fork Union, VA"],"23063":[141,"Goochland, VA"],"23065":[144,"Gum Spring, VA"],"23067":[140,"Hadensville, VA"],"23084":[125,"Kents Store, VA"],"23093":[124,"Louisa, VA"],"23117":[136,"Mineral, VA"],"23123":[133,"New Canton, VA"],"23170":[119,"Trevilians, VA"],"23921":[128,"Buckingham, VA"],"24050":[130,"Roanoke, VA"],"24066":[128,"Buchanan, VA"],"24085":[120,"Eagle Rock, VA"],"24090":[138,"Fincastle, VA"],"24122":[143,"Montvale, VA"],"24130":[132,"Oriskany, VA"],"24401":[55,"Staunton, VA"],"24402":[55,"Staunton, VA"],"24411":[60,"Augusta Springs, VA"],"24412":[85,"Bacova, VA"],"24413":[34,"Blue Grass, VA"],"24415":[79,"Brownsburg, VA"],"24416":[100,"Buena Vista, VA"],"24421":[45,"Churchville, VA"],"24422":[104,"Clifton Forge, VA"],"24426":[117,"Covington, VA"],"24430":[63,"Craigsville, VA"],"24431":[61,"Crimora, VA"],"24432":[53,"Deerfield, VA"],"24433":[31,"Doe Hill, VA"],"24435":[85,"Fairfield, VA"],"24437":[53,"Fort Defiance, VA"],"24438":[111,"Glen Wilton, VA"],"24439":[76,"Goshen, VA"],"24440":[71,"Greenville, VA"],"24441":[55,"Grottoes, VA"],"24442":[44,"Head Waters, VA"],"24445":[95,"Hot Springs, VA"],"24448":[106,"Iron Gate, VA"],"24450":[96,"Lexington, VA"],"24457":[111,"Low Moor, VA"],"24458":[42,"Mc Dowell, VA"],"24459":[68,"Middlebrook, VA"],"24460":[80,"Millboro, VA"],"24463":[52,"Mint Spring, VA"],"24464":[87,"Montebello, VA"],"24465":[29,"Monterey, VA"],"24467":[47,"Mount Sidney, VA"],"24468":[42,"Mustoe, VA"],"24469":[55,"New Hope, VA"],"24471":[50,"Port Republic, VA"],"24472":[77,"Raphine, VA"],"24473":[84,"Rockbridge Baths, VA"],"24474":[108,"Selma, VA"],"24476":[74,"Steeles Tavern, VA"],"24477":[71,"Stuarts Draft, VA"],"24479":[53,"Swoope, VA"],"24482":[52,"Verona, VA"],"24483":[88,"Vesuvius, VA"],"24484":[76,"Warm Springs, VA"],"24485":[42,"West Augusta, VA"],"24486":[45,"Weyers Cave, VA"],"24487":[60,"Williamsville, VA"],"24501":[143,"Lynchburg, VA"],"24502":[140,"Lynchburg, VA"],"24503":[133,"Lynchburg, VA"],"24504":[141,"Lynchburg, VA"],"24505":[136,"Lynchburg, VA"],"24506":[140,"Lynchburg, VA"],"24512":[132,"Clifford And Wills, VA"],"24514":[136,"Lynchburg, VA"],"24515":[136,"Lynchburg, VA"],"24521":[116,"Amherst, VA"],"24526":[124,"Big Island, VA"],"24533":[124,"Clifford, VA"],"24536":[127,"Coleman Falls, VA"],"24551":[144,"Forest, VA"],"24553":[125,"Gladstone, VA"],"24555":[112,"Glasgow, VA"],"24556":[141,"Goode, VA"],"24562":[111,"Howardsville, VA"],"24570":[144,"Lowry, VA"],"24572":[132,"Madison Heights, VA"],"24574":[122,"Monroe, VA"],"24578":[112,"Natural Bridge, VA"],"24579":[119,"Natural Bridge Station, VA"],"24581":[116,"Norwood, VA"],"24590":[112,"Scottsville, VA"],"24593":[143,"Spout Spring, VA"],"24595":[120,"Sweet Briar, VA"],"24599":[119,"Wingina, VA"],"24901":[141,"Lewisburg, WV"],"24902":[144,"Fairlea, WV"],"24915":[55,"Arbovale, WV"],"24920":[52,"Bartow, WV"],"24924":[95,"Buckeye, WV"],"24925":[140,"Caldwell, WV"],"24927":[74,"Cass, WV"],"24934":[64,"Dunmore, WV"],"24938":[127,"Frankford, WV"],"24944":[58,"Green Bank, WV"],"24946":[109,"Hillsboro, WV"],"24954":[88,"Marlinton, WV"],"24957":[135,"Maxwelton, WV"],"24961":[108,"White Sulphur Springs, WV"],"24966":[124,"Renick, WV"],"24986":[135,"White Sulphur Springs, WV"],"24991":[133,"Williamsburg, WV"],"25211":[144,"Widen, WV"],"25401":[140,"Martinsburg, WV"],"25402":[141,"Martinsburg, WV"],"25403":[144,"Martinsburg, WV"],"25405":[138,"Martinsburg, WV"],"25410":[138,"Bakerton, WV"],"25411":[135,"Berkeley Springs, WV"],"25413":[127,"Bunker Hill, WV"],"25414":[136,"Charles Town, WV"],"25420":[125,"Gerrardstown, WV"],"25421":[124,"Glengary, WV"],"25422":[130,"Great Cacapon, WV"],"25423":[143,"Halltown, WV"],"25425":[144,"Harpers Ferry, WV"],"25427":[138,"Hedgesville, WV"],"25428":[130,"Inwood, WV"],"25429":[133,"Martinsburg, WV"],"25430":[132,"Kearneysville, WV"],"25431":[111,"Levels, WV"],"25432":[143,"Millville, WV"],"25434":[116,"Paw Paw, WV"],"25437":[103,"Points, WV"],"25438":[138,"Ranson, WV"],"25440":[122,"Ridgeway, WV"],"25441":[138,"Rippon, WV"],"25442":[144,"Shenandoah Junction, WV"],"25444":[101,"Slanesville, WV"],"25446":[127,"Summit Point, WV"],"25981":[144,"Quinwood, WV"],"26201":[96,"Buckhannon, WV"],"26202":[132,"Fenwick, WV"],"26203":[119,"Erbacon, WV"],"26205":[130,"Craigsville, WV"],"26206":[117,"Cowen, WV"],"26208":[124,"Camden On Gauley, WV"],"26209":[74,"Snowshoe, WV"],"26210":[93,"Adrian, WV"],"26215":[103,"Cleveland, WV"],"26217":[106,"Diana, WV"],"26218":[93,"French Creek, WV"],"26219":[93,"Frenchton, WV"],"26222":[101,"Hacker Valley, WV"],"26224":[82,"Helvetia, WV"],"26228":[101,"Kanawha Head, WV"],"26229":[103,"Lorentz, WV"],"26230":[87,"Pickens, WV"],"26234":[98,"Rock Cave, WV"],"26236":[90,"Selbyville, WV"],"26237":[85,"Tallmansville, WV"],"26238":[93,"Volga, WV"],"26241":[64,"Elkins, WV"],"26250":[77,"Belington, WV"],"26253":[61,"Beverly, WV"],"26254":[53,"Bowden, WV"],"26257":[74,"Coalton, WV"],"26259":[63,"Dailey, WV"],"26260":[55,"Davis, WV"],"26261":[125,"Richwood, WV"],"26263":[40,"Dryfork, WV"],"26264":[55,"Durbin, WV"],"26266":[114,"Upperglade, WV"],"26267":[82,"Ellamore, WV"],"26268":[55,"Glady, WV"],"26269":[63,"Hambleton, WV"],"26270":[42,"Harman, WV"],"26271":[61,"Hendricks, WV"],"26273":[68,"Huttonsville, WV"],"26275":[74,"Junior, WV"],"26276":[66,"Kerens, WV"],"26278":[72,"Mabie, WV"],"26280":[68,"Mill Creek, WV"],"26282":[80,"Monterville, WV"],"26283":[72,"Montrose, WV"],"26285":[74,"Norton, WV"],"26287":[66,"Parsons, WV"],"26288":[109,"Webster Springs, WV"],"26289":[61,"Red Creek, WV"],"26291":[74,"Slatyfork, WV"],"26292":[63,"Thomas, WV"],"26293":[64,"Valley Bend, WV"],"26294":[72,"Valley Head, WV"],"26296":[36,"Whitmer, WV"],"26298":[96,"Bergoo, WV"],"26301":[122,"Clarksburg, WV"],"26302":[117,"Clarksburg, WV"],"26306":[124,"Clarksburg, WV"],"26321":[135,"Alum Bridge, WV"],"26323":[116,"Anmoore, WV"],"26330":[116,"Bridgeport, WV"],"26335":[127,"Burnsville, WV"],"26338":[130,"Camden, WV"],"26343":[109,"Crawford, WV"],"26347":[106,"Flemington, WV"],"26349":[103,"Galloway, WV"],"26351":[144,"Glenville, WV"],"26354":[106,"Grafton, WV"],"26361":[125,"Gypsy, WV"],"26366":[127,"Haywood, WV"],"26369":[124,"Hepzibah, WV"],"26372":[106,"Horner, WV"],"26374":[108,"Independence, WV"],"26376":[109,"Ireland, WV"],"26378":[117,"Jane Lew, WV"],"26384":[136,"Linn, WV"],"26385":[117,"Lost Creek, WV"],"26386":[130,"Lumberport, WV"],"26404":[124,"Meadowbrook, WV"],"26405":[88,"Moatsville, WV"],"26408":[112,"Mount Clare, WV"],"26410":[101,"Newburg, WV"],"26411":[143,"New Milton, WV"],"26412":[122,"Orlando, WV"],"26416":[93,"Philippi, WV"],"26422":[128,"Reynoldsville, WV"],"26424":[108,"Rosemont, WV"],"26425":[87,"Rowlesburg, WV"],"26426":[136,"Salem, WV"],"26430":[136,"Sand Fork, WV"],"26431":[125,"Shinnston, WV"],"26435":[103,"Simpson, WV"],"26438":[124,"Spelter, WV"],"26440":[98,"Thornton, WV"],"26443":[143,"Troy, WV"],"26444":[93,"Tunnelton, WV"],"26447":[112,"Walkersville, WV"],"26448":[140,"Wallace, WV"],"26451":[120,"West Milford, WV"],"26452":[119,"Weston, WV"],"26461":[125,"Clarksburg, WV"],"26463":[133,"Wyatt, WV"],"26501":[127,"Morgantown, WV"],"26502":[128,"Morgantown, WV"],"26504":[130,"Morgantown, WV"],"26505":[128,"Morgantown, WV"],"26506":[130,"Morgantown, WV"],"26507":[128,"Morgantown, WV"],"26508":[124,"Morgantown, WV"],"26519":[109,"Albright, WV"],"26520":[109,"Arthurdale, WV"],"26524":[112,"Bretz, WV"],"26525":[117,"Bruceton Mills, WV"],"26527":[136,"Cassville, WV"],"26531":[122,"Dellslow, WV"],"26534":[130,"Granville, WV"],"26537":[103,"Kingwood, WV"],"26541":[135,"Maidsville, WV"],"26542":[116,"Masontown, WV"],"26543":[133,"Osage, WV"],"26544":[130,"Pentress, WV"],"26546":[135,"Pursglove, WV"],"26547":[111,"Reedsville, WV"],"26554":[128,"Fairmont, WV"],"26555":[130,"Fairmont, WV"],"26559":[127,"Barrackville, WV"],"26560":[128,"Baxter, WV"],"26563":[130,"Carolina, WV"],"26566":[119,"Colfax, WV"],"26568":[127,"Enterprise, WV"],"26570":[141,"Fairview, WV"],"26571":[132,"Farmington, WV"],"26572":[133,"Four States, WV"],"26574":[132,"Grant Town, WV"],"26576":[132,"Idamay, WV"],"26578":[122,"Kingmont, WV"],"26582":[140,"Mannington, WV"],"26586":[124,"Montana Mines, WV"],"26587":[136,"Rachel, WV"],"26588":[130,"Rivesville, WV"],"26591":[130,"Worthington, WV"],"26601":[127,"Sutton, WV"],"26610":[135,"Birch River, WV"],"26611":[143,"Cedarville, WV"],"26615":[133,"Copen, WV"],"26617":[141,"Dille, WV"],"26619":[132,"Exchange, WV"],"26621":[125,"Flatwoods, WV"],"26623":[143,"Frametown, WV"],"26624":[136,"Gassaway, WV"],"26627":[125,"Heaters, WV"],"26629":[130,"Little Birch, WV"],"26631":[120,"Napier, WV"],"26660":[135,"Calvin, WV"],"26662":[140,"Canvas, WV"],"26676":[138,"Leivasy, WV"],"26681":[138,"Nettie, WV"],"26691":[128,"Tioga, WV"],"26704":[92,"Augusta, WV"],"26705":[82,"Aurora, WV"],"26707":[72,"Bayard, WV"],"26710":[82,"Burlington, WV"],"26711":[96,"Capon Bridge, WV"],"26714":[80,"Delray, WV"],"26716":[77,"Eglon, WV"],"26717":[80,"Elk Garden, WV"],"26719":[103,"Fort Ashby, WV"],"26720":[72,"Gormania, WV"],"26722":[109,"Green Spring, WV"],"26726":[95,"Keyser, WV"],"26731":[61,"Lahmansville, WV"],"26739":[71,"Mount Storm, WV"],"26743":[82,"New Creek, WV"],"26750":[95,"Piedmont, WV"],"26753":[109,"Ridgeley, WV"],"26755":[74,"Rio, WV"],"26757":[88,"Romney, WV"],"26761":[85,"Shanks, WV"],"26763":[101,"Springfield, WV"],"26764":[95,"Terra Alta, WV"],"26767":[114,"Wiley Ford, WV"],"26801":[61,"Baker, WV"],"26802":[3,"Brandywine, WV"],"26804":[24,"Circleville, WV"],"26807":[6,"Franklin, WV"],"26808":[93,"High View, WV"],"26810":[56,"Lost City, WV"],"26812":[39,"Mathias, WV"],"26814":[32,"Riverton, WV"],"26815":[18,"Sugar Grove, WV"],"26817":[108,"Bloomery, WV"],"26818":[52,"Fisher, WV"],"26823":[84,"Capon Springs, WV"],"26833":[48,"Maysville, WV"],"26836":[49,"Moorefield, WV"],"26838":[23,"Milam, WV"],"26845":[61,"Old Fields, WV"],"26847":[38,"Petersburg, WV"],"26851":[69,"Wardensville, WV"],"26852":[76,"Purgitsville, WV"],"26855":[36,"Cabins, WV"],"26865":[85,"Yellow Spring, WV"],"26866":[19,"Upper Tract, WV"],"26884":[29,"Seneca Rocks, WV"],"26886":[28,"Onego, WV"]};
+const ZONES_UNUSED=[['','Choose an area…'],['3','Brandywine'],['6','Franklin'],['11','Sugar Grove'],['19','Upper Tract'],['24','Circleville'],['28','Dayton, VA'],['29','Monterey, VA'],['29','Seneca Rocks'],['32','Riverton'],['33','Harrisonburg, VA'],['33','Bridgewater, VA'],['38','Petersburg'],['49','Moorefield'],['other','Somewhere else (enter miles)']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const nice=s=>{const d=parse(s);return d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''};
+
+let cat='all',query='',cart={},holds=[];
+const today=ymd(new Date());
+$('start').min=today;$('end').min=today;
+try{const s=JSON.parse(localStorage.getItem('clemCart')||'{}');for(const k in s)if(byId[k])cart[k]=s[k]}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('clemCart',JSON.stringify(cart))}catch(e){}};
+
+function days(){const a=parse($('start').value),b=parse($('end').value);if(!a||!b)return 1;return Math.max(1,Math.round((b-a)/864e5))}
+function cost(it,d){const best=[0];for(let i=1;i<=d+28;i++){let v=best[i-1]+it.d;if(i>=7)v=Math.min(v,best[i-7]+it.w);if(i>=28)v=Math.min(v,best[i-28]+it.m);best[i]=v}let m=Infinity;for(let i=d;i<=d+28;i++)m=Math.min(m,best[i]);return m}
+function booked(id){const a=$('start').value,b=$('end').value;if(!a||!b)return 0;let n=0;for(const h of holds){if(h.status==='Cancelled'||h.status==='Returned')continue;if(h.start<=b&&a<=h.end)for(const x of h.items||[])if(x.id===id)n+=Number(x.qty)||0}return n}
+const avail=it=>Math.max(0,it.q-booked(it.id));
+
+$('cats').innerHTML=CATS.map(([k,l])=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);renderGrid()});
+$('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid()});
+
+
+function pic(it){return `<svg viewBox="0 0 120 80" aria-hidden="true"><use href="#i-${it.ic}"/></svg><img src="images/${it.id}.jpg" alt="${esc(it.n)}" loading="lazy" onload="this.previousElementSibling.remove();this.style.display='block'" onerror="this.remove()" style="display:none;position:absolute;inset:0">`}
+function renderGrid(){
+ const list=I.filter(it=>(cat==='all'||it.c===cat)&&(!query||(it.n+' '+it.s).toLowerCase().includes(query)));
+ const dated=$('start').value&&$('end').value;
+ $('grid').innerHTML=list.length?list.map(it=>{const a=avail(it),inC=cart[it.id]||0,left=a-inC;
+  return `<article class="card"><div class="pic">${pic(it)}<span class="tag">${esc(CATS.find(c=>c[0]===it.c)[1])}</span></div><div class="body"><h3>${esc(it.n)}</h3><p class="spec">${esc(it.s)}</p>
+  <div class="rates"><div><b>${money(it.d)}</b><span>day</span></div><div><b>${money(it.w)}</b><span>week</span></div><div><b>${money(it.m)}</b><span>4 weeks</span></div></div>
+  <div class="row"><span class="stock ${a===0?'out':''}">${a===0?'Booked for your dates':(dated?a+' available for your dates':it.q+' in fleet')}${inC?' · '+inC+' in booking':''}</span>
+  <button type="button" class="btn add" data-add="${it.id}" ${left<=0?'disabled':''}>${inC?'Add another':'Add'}</button></div></div></article>`}).join(''):'<div class="empty">Nothing matches that search. Try another word, or call us and ask.</div>';
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;cart[id]=(cart[id]||0)+1;saveCart();renderAll();b.blur()});
+
+function delMiles(){if(mode()!=='del')return 0;return Math.max(0,Number($('miles').value)||0)}
+const mode=()=>document.querySelector('input[name=mode]:checked').value;
+function lines(){return Object.entries(cart).filter(([k,q])=>q>0&&byId[k]).map(([k,q])=>({it:byId[k],q}))}
+function totals(){const d=days(),L=lines().map(x=>({...x,c:cost(x.it,d)*x.q}));const rent=L.reduce((s,x)=>s+x.c,0),mi=delMiles(),del=mi*2*RATE;return{d,L,rent,mi,del,total:rent+del}}
+
+function renderCart(){
+ const t=totals();
+ $('cartCount').textContent=lines().reduce((s,x)=>s+x.q,0);
+ $('lines').innerHTML=t.L.length?t.L.map(({it,q,c})=>`<div class="line"><div><b>${esc(it.n)}</b><small>${money(c)} for ${t.d} day${t.d>1?'s':''}</small></div>
+  <div class="qty"><button type="button" data-dec="${it.id}" aria-label="One fewer">−</button><span style="min-width:1.5em;text-align:center">${q}</span><button type="button" data-inc="${it.id}" aria-label="One more">+</button></div>
+  <button type="button" class="rm" data-rm="${it.id}">Remove</button></div>`).join(''):'<div class="empty">No equipment yet. <a href="#equipment">Browse equipment</a> and tap Add.</div>';
+ const a=$('start').value,b=$('end').value;
+ $('daysNote').textContent=a&&b?`${t.d} rental day${t.d>1?'s':''}: ${nice(a)} to ${nice(b)}${a===b?' (same-day returns bill as 1 day)':''}`:'One-day minimum. A same-day return bills as 1 day.';
+ $('delBox').style.display=mode()==='del'?'grid':'none';
+ $('quote').innerHTML=`<table class="qt"><tbody>${t.L.map(x=>`<tr><td>${esc(x.it.n)}${x.q>1?' ×'+x.q:''}</td><td>${money(x.c)}</td></tr>`).join('')||'<tr><td>Equipment</td><td>$0</td></tr>'}
+ <tr><td>${mode()==='del'?`Delivery &amp; pickup<br><span class="note">${t.mi*2} loaded mi (${t.mi} out + ${t.mi} back) × $${RATE}</span>`:'You haul it'}</td><td>${money(t.del)}</td></tr>
+ <tr class="tot"><td>Estimate</td><td>${money(t.total)}</td></tr></tbody></table><p class="note" style="margin:6px 0 0">Before tax. Rates use the cheapest mix of day, week and 4-week pricing for ${t.d} day${t.d>1?'s':''}.</p>`;
+}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.inc||b.dataset.dec||b.dataset.rm;if(!id)return;
+ if(b.dataset.inc){if((cart[id]||0)<avail(byId[id]))cart[id]++}else if(b.dataset.dec){cart[id]--;if(cart[id]<=0)delete cart[id]}else delete cart[id];saveCart();renderAll()});
+function renderAll(){renderGrid();renderCart()}
+for(const id of ['start','end'])$(id).addEventListener('input',()=>{if(id==='start'&&$('start').value){$('end').min=$('start').value;if($('end').value&&$('end').value<$('start').value)$('end').value=$('start').value}renderAll()});
+let manual=false;
+$('miles').addEventListener('input',()=>{manual=$('miles').value!=='';showDist();renderCart()});
+$('zip').addEventListener('input',()=>{$('zip').value=$('zip').value.replace(/\D/g,'').slice(0,5);routed=null;lookupZip();renderCart();routeLookup()});
+function lookupZip(){const z=$('zip').value,hit=z.length===5?ZIPS[z]:null;
+ if(!manual)$('miles').value=hit?hit[0]:'';
+ if(hit&&(!$('city').value.trim()||$('city').dataset.auto===$('city').value)){$('city').value=hit[1].replace(/, (WV|VA|MD)$/,'');$('city').dataset.auto=$('city').value}
+ showDist()}
+let routed=null,seq=0,dt;
+function routeLookup(){clearTimeout(dt);dt=setTimeout(async()=>{const a=$('addr').value.trim(),z=$('zip').value;if(!a||z.length<5||manual)return;const my=++seq;
+ $('distBig').textContent='Finding the road distance…';
+ try{const res=await fetch('/api/distance?address='+encodeURIComponent(a+', '+$('city').value.trim()+' '+z));const j=await res.json();if(my!==seq)return;
+  if(res.ok&&j.miles){routed={key:a+'|'+z,miles:Math.ceil(j.miles),match:j.match};$('miles').value=routed.miles}else{routed=null;lookupZip()}}catch(x){if(my===seq){routed=null;lookupZip()}}
+ showDist();renderCart()},700)}
+['addr','city'].forEach(id=>$(id).addEventListener('input',routeLookup));
+function showDist(){
+ if(!manual&&routed&&routed.key===$('addr').value.trim()+'|'+$('zip').value){const m=routed.miles;$('distBig').textContent=m+' mi each way by road';$('distTxt').textContent=`Driving route from our yard to ${routed.match||'your address'}: ${m*2} loaded miles = ${money(m*2*RATE)} for delivery and pickup.`;return}const z=$('zip').value,hit=z.length===5?ZIPS[z]:null,m=Number($('miles').value)||0;
+ if(manual&&$('miles').value!==''){$('distBig').textContent=m+' mi each way';$('distTxt').textContent=`Using the mileage you entered: ${m*2} loaded miles, ${money(m*2*RATE)} for delivery and pickup.`;return}
+ if(z.length<5){$('distBig').textContent='Enter a ZIP';$('distTxt').textContent="Enter your street address and ZIP and we'll work out the road miles from our yard.";return}
+ if(!hit){$('distBig').textContent='Outside our usual area';$('distTxt').textContent=`We don't have that ZIP within about 90 miles of Brandywine. Call or text ${PHONE} and we'll quote the trip, or enter the miles below.`;return}
+ $('distBig').textContent=`About ${hit[0]} mi each way`;$('distTxt').textContent=`${hit[1]} · ${hit[0]*2} loaded miles = ${money(hit[0]*2*RATE)} for delivery and pickup. Estimated from your ZIP until we find your exact address.`}
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',renderCart));
+
+function summary(r){return `CLEM RENTALS BOOKING REQUEST ${r.ref}
+Name: ${r.name}
+Phone: ${r.phone}${r.email?'\nEmail: '+r.email:''}
+Dates: ${nice(r.start)} to ${nice(r.end)} (${r.days} day${r.days>1?'s':''})
+Equipment:
+${r.items.map(x=>`  - ${x.name}${x.qty>1?' x'+x.qty:''}: ${money(x.cost)}`).join('\n')}
+${r.mode==='del'?`Delivery & pickup to: ${r.addr}, ${r.city} ${r.zip}\n  ${r.miles} mi each way = ${r.miles*2} loaded mi x $${RATE} = ${money(r.delivery)}`:'Customer hauls from 11957 Blue Gray Trail'}
+Estimate: ${money(r.total)} before tax${r.notes?'\nNotes: '+r.notes:''}`}
+
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();const err=$('err');err.textContent='';
+ const a=$('start').value,b=$('end').value,t=totals();
+ const miss=[];if(!a)miss.push('a start date');if(!b)miss.push('a return date');if(!t.L.length)miss.push('at least one item');if(!$('name').value.trim())miss.push('your name');if(!$('phone').value.trim())miss.push('a phone number');
+ if(mode()==='del'){if(!$('addr').value.trim())miss.push('a delivery address');if(!$('miles').value)miss.push('a ZIP code we deliver to (or your mileage)')}
+ if(miss.length){err.textContent='Please add '+miss.join(', ')+'.';return}
+ if(a<today){err.textContent='The start date has already passed.';return}
+ if(b<a){err.textContent='The return date is before the start date.';return}
+ for(const x of t.L)if(x.q>avail(x.it)){err.textContent=x.it.n+' is already booked for part of those dates. Try other dates or remove it.';return}
+ const ref='CR-'+a.replace(/-/g,'').slice(2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const r={ref,created:Date.now(),status:'Requested',start:a,end:b,days:t.d,mode:mode(),addr:$('addr').value.trim(),city:$('city').value.trim(),zip:$('zip').value.trim(),miles:t.mi,delivery:t.del,rental:t.rent,total:t.total,name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),notes:$('notes').value.trim(),items:t.L.map(x=>({id:x.it.id,name:x.it.n,qty:x.q,cost:x.c}))};
+ let saved=false;$('send').disabled=true;$('send').textContent='Sending…';
+ try{const res=await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...r,summary:summary(r)})});saved=res.ok}catch(x){saved=false}
+ $('send').disabled=false;$('send').textContent='Send booking request';
+ const txt=summary(r);
+ $('done').innerHTML=`<div class="ok"><h3 style="font-size:24px">${saved?'Request received':'Almost done: send this to us'}</h3>
+ <p style="margin:6px 0 10px">${saved?`Your reference is <b>${esc(ref)}</b>. We'll call you at ${esc(r.phone)} to confirm.`:`Text or email this request to <b style="white-space:nowrap">${PHONE}</b>, or call us. We'll confirm availability and the rental agreement.`}</p>
+ <pre id="sumTxt"></pre><button type="button" class="btn ghost" id="copy">Copy request</button> <span class="note" id="copied"></span></div>`;
+ $('sumTxt').textContent=txt;
+ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(x){$('copied').textContent='Select the text above to copy it.'}});
+ if(saved){cart={};saveCart();renderAll()}
+ $('done').scrollIntoView({block:'nearest'});
+});
+
+renderAll();
+
+}
+</script>
+</body>
+</html>
